@@ -102,6 +102,67 @@ fetch("https://yourdomain.com/user?name=<username>")
 ```
 </p>
 </details>
+
+Getting a user's liked items (username or `?url=<SoundCloudURL>`, optional `&limit=<number>`)
+```
+fetch("https://yourdomain.com/user/likes?name=<username>")
+    .then((response) => response.json())
+    .then((likes) => {
+        console.log(likes)
+      })
+      .catch(console.error)
+```
+<details><summary>Response</summary>
+<p>
+
+```json
+{
+  "collection": [
+    {
+      "created_at": "2026-11-17T13:54:46Z",
+      "kind": "like",
+      "track": {
+        "id": 123456789,
+        "kind": "track",
+        "title": "Example Track"
+      }
+    }
+  ],
+  "next_href": null
+}
+```
+</p>
+</details>
+
+Getting accounts a user follows (username or `?url=<SoundCloudURL>`, optional `&limit=<number>`)
+```
+fetch("https://yourdomain.com/user/following?name=<username>")
+    .then((response) => response.json())
+    .then((following) => {
+        console.log(following)
+      })
+      .catch(console.error)
+```
+<details><summary>Response</summary>
+<p>
+
+```json
+{
+  "collection": [
+    {
+      "id": 123456,
+      "kind": "user",
+      "username": "Example Artist",
+      "permalink": "example-artist",
+      "permalink_url": "https://soundcloud.com/example-artist"
+    }
+  ],
+  "next_href": null
+}
+```
+</p>
+</details>
+
 Getting a song
 
 ```
